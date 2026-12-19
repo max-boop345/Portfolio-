@@ -100,6 +100,17 @@ python3 scripts/session_context.py status --root .   # ce que verra la session s
 python3 scripts/session_context.py note "ce qui a été choisi, et pourquoi"
 ```
 
+## Déploiement
+
+Prod : `https://vocal-tartufo-07e727.netlify.app` (siteId
+`4f214934-84e7-45ea-ad9a-ccbe265328d2`). **Les deploys manuels restent possibles
+à tout moment via le MCP Netlify** : `deploy-site` sur le siteId renvoie un
+proxy-path frais à passer à `npx -y @netlify/mcp --site-id … --proxy-path …`
+depuis la racine du dépôt (le deploy part du dossier local, binaires inclus).
+Le lien repo GitHub ↔ Netlify (deploys auto sur push) exige l'App Netlify
+installée sur le repo — flow OAuth UI uniquement, procédure dans `docs/now.md`.
+`netlify.toml` fixe `publish = "."`.
+
 ## Revue visuelle obligatoire avant de conclure
 
 Avant de déclarer un changement de site terminé, demander à un sous-agent

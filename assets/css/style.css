@@ -730,6 +730,33 @@ img {
     padding: var(--spacing-lg);
     border-radius: var(--radius-lg);
     border: 1px solid var(--bg-card-hover);
+    position: relative; /* ancre du toast inline */
+}
+
+/* Toast inline des démos : remplace les alert() bloquants */
+.demo-toast {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translate(-50%, -8px);
+    background-color: var(--bg-card-hover);
+    color: var(--text-primary);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--text-muted);
+    font-size: var(--font-size-sm);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+    z-index: 10;
+    max-width: 90%;
+    text-align: center;
+}
+
+.demo-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .demo-controls {
@@ -768,10 +795,38 @@ img {
 }
 
 .demo-stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
     margin-bottom: var(--spacing-md);
     color: var(--text-secondary);
     font-size: var(--font-size-sm);
     font-weight: 500;
+}
+
+/* Boutons désactivés pendant l'animation Dijkstra */
+.btn.disabled,
+.btn.disabled:hover {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mode d'édition actif (Set Start / Set End) */
+.btn-outline.active,
+.btn-outline.active:hover {
+    background: var(--gradient-2);
+    color: white;
+    border-color: transparent;
+}
+
+/* Canvas fourmis : le drag pointer events a besoin de touch-action none,
+   et le curseur est piloté par le JS (grab/grabbing/default) */
+#ants-canvas canvas {
+    display: block;
+    touch-action: none;
 }
 
 /* ===== Contact Section ===== */
