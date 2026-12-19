@@ -17,8 +17,11 @@ window.addEventListener('load', () => {
     }
 });
 
-// Prevent scrolling while loading
-document.body.style.overflow = 'hidden';
+// Prevent scrolling while loading — seulement si un loader existe pour la lever.
+// `projects.html` n'en a pas : verrouiller sans condition y bloquait la page.
+if (document.querySelector('.loader')) {
+    document.body.style.overflow = 'hidden';
+}
 
 // ===== Mobile Navigation Toggle =====
 const hamburger = document.querySelector('.hamburger');

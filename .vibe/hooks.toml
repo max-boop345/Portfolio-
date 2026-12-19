@@ -1,0 +1,6 @@
+[[hooks]]
+name = "etat-du-depot"
+type = "session_start"
+command = 'cd "$(git rev-parse --show-toplevel 2>/dev/null || echo .)" && S=scripts/session_context.py; [ -f "$S" ] || S="$HOME/.vibe/skills/session-context/scripts/session_context.py"; python3 "$S" status --hook || echo {}'
+timeout = 10.0
+description = "Injecte l'état du dépôt (git, CI, garde-fou, objectif en cours) au démarrage"

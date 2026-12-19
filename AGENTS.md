@@ -1,0 +1,95 @@
+# AGENTS.md
+
+Portfolio statique de Maxime Novo Frelicot. Aucun build, aucun package.json,
+aucune dépendance installée : tout ce qui n'est pas local vient d'un CDN, et
+aucune commande de préparation n'existe avant de servir `index.html`.
+
+**Précédence** : si ce fichier contredit le code, le code fait foi. Signaler le
+conflit plutôt que de plier le code à ce fichier.
+
+## Vérifier avant de conclure
+
+```bash
+make test    # le contrat complet : liens et JS du site, puis cohérence de ce fichier
+make serve   # http://localhost:8000
+```
+
+Les deux commandes que `make test` enchaîne, si l'on veut le détail :
+
+```bash
+python3 scripts/check_site.py          # liens, ancres, handlers inline, ids, syntaxe JS
+python3 scripts/agent_docs.py verify   # cohérence de ce fichier
+```
+
+`scripts/check_site.py` sort 1 et nomme le fichier fautif. Il n'existe aucune
+autre commande de test : pas de framework, pas de suite à lancer. La CI
+(`.github/workflows/check.yml`) lance `make test` à chaque push, avec `node`.
+
+Sans `node` en local, la vérification de syntaxe JS est annoncée « [ignoré] » et
+`scripts/check_site.py` sort 0 quand même : un vert dans cet état ne dit rien des
+scripts. Regarder cette ligne avant de conclure.
+
+## Ce que le code ne dira pas
+
+### `git status` est sale à cause des accents
+
+Les fichiers Python de `projects/` dont le nom porte un accent apparaissent en
+`??` juste après un clone. Ce ne sont pas de nouveaux fichiers : ce sont les
+fichiers suivis dont le nom porte un accent. L'index de ce dépôt les stocke en
+Unicode décomposé (NFD), git sur macOS compare en forme composée (NFC) et en
+conclut qu'ils manquent. Un `git add -A` créerait des doublons et renommerait
+les fichiers d'origine.
+
+Le clone courant est déjà réglé ; un nouveau clone a besoin de :
+
+```bash
+git config core.precomposeunicode false
+```
+
+Signe que le réglage manque : `git status` liste des `.py` accentués en `??`
+alors qu'aucun fichier n'a été touché.
+
+### Pas de modules : la portée globale est partagée
+
+Toutes les balises `<script>` sont classiques, sans `type="module"`. Sur
+`projects.html`, `assets/js/dijkstra.js` et `assets/js/ants.js` partagent donc la
+portée globale : deux déclarations `let` ou `const` du même nom font échouer le
+second script en `has already been declared`, sans aucune erreur de build pour le
+signaler. Même mécanisme pour les `onclick=` du HTML, qui n'appellent que des
+globales : renommer une fonction casse le bouton silencieusement, ce que
+`scripts/check_site.py` rattrape.
+
+### Réseau obligatoire, et une dépendance morte
+
+`index.html` charge three.js, Typed.js, Font Awesome et Google Fonts ;
+`projects.html` ajoute p5.js. Hors ligne, `Typed` est indéfini et la ligne
+animée du hero reste vide, sans autre signal qu'une erreur console. p5.js n'est
+utilisé par aucun script local : le retirer ne casse rien et allège la page.
+
+### `projects/` est publié tel quel
+
+Le seul fichier d'ignore, `.gitignore`, ne couvre que `.agent/`, le cache de
+vérification. Rien d'autre n'est exclu : les scripts Python et les notebooks de
+`projects/` sont servis en statique, donc téléchargeables par un visiteur. Rien
+de personnel ne doit y atterrir.
+
+## État et décisions
+
+`docs/now.md` porte l'objectif en cours, `docs/decisions.md` le pourquoi des
+choix passés. Le hook `.vibe/hooks.toml` les injecte au démarrage via
+`scripts/session_context.py status --hook` : ne pas les recopier ici, un fait de
+session qui vieillit dans ce fichier est suivi contre le code.
+
+```bash
+python3 scripts/session_context.py status --root .   # ce que verra la session suivante
+python3 scripts/session_context.py note "ce qui a été choisi, et pourquoi"
+```
+
+## Doute ou blocage
+
+Ce fichier et `docs/` sont les seuls documents du dépôt : pas de README, pas
+d'autre spécification. Le contrat entre HTML et JS porte sur les ids que les
+scripts cherchent ; `scripts/check_site.py` vérifie qu'ils existent dans la page
+qui charge le script, et c'est lui qui fait foi — pas une liste recopiée ici. Le
+style tient à une feuille unique, `assets/css/style.css`, dont les variables
+vivent dans `:root`.

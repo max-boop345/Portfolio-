@@ -1,4 +1,7 @@
 // ===== Three.js Bridge Animation for Hero Section =====
+// Enveloppé dans une IIFE : le `return` anticipé ci-dessous est illégal au
+// niveau module d'un script classique, et faisait rejeter tout le fichier.
+(function () {
 
 // Check if the container exists
 const container = document.getElementById('threejs-container');
@@ -163,3 +166,5 @@ window.addEventListener('beforeunload', () => {
     container.removeChild(renderer.domElement);
     renderer.dispose();
 });
+
+})();

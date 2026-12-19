@@ -1,0 +1,18 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Node présent (requis par le contrôle de syntaxe JS)
+        run: node --version
+      - name: Contrôle du site et du fichier de contexte
+        run: make test
