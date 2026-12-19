@@ -2,16 +2,14 @@
 
 Date : 2026-12-19
 
-Portfolio pimpé et DÉPLOYÉ sur https://vocal-tartufo-07e727.netlify.app
-(deploy 6b2680e5c63f0ee4b1ef7e23, 2026-12-19). Visuels animés CSS sur les 5
-cartes, démos Dijkstra (Random Graph / Clear Path / vitesse) et fourmis
-(Pause / vitesse / compteur de livraisons), three.js + typed.js en local
-avec fallbacks hors ligne, accessibilité (prefers-reduced-motion CSS+JS,
-focus-visible, labels sr-only), vrais liens GitHub / LinkedIn / mailto,
-formulaire mailto: dynamique. Revue sous-agent + 49 tests TDD hors dépôt ;
-make test = 48 contrôles OK. Code sur GitHub main (max-boop345/Portfolio-).
+Portfolio refondu selon le CV et déployé : 6 cartes projets (Tour Radar avec vraie
+image Rhino, vélodrome, BétonlabFree, TIPE bowling, BE1 statique, démos web),
+animations procédurales « façon IA » bannies (règle AGENTS.md), libs 100 %
+locales sauf Google Fonts (fallback système), menu mobile réparé, revue visuelle
+par sous-agent ego-browser x3 (verdict PRÊT). make test = 55 contrôles OK.
 
 ## Bloqué
 
-Rien. Optionnel : lier le repo GitHub au site Netlify pour des deploys auto
-à chaque push (Site settings > Build & deploy > Link repository).
+Rien. Optionnel : lier le repo GitHub au site Netlify pour deploys auto à
+chaque push. À terme : vraies captures pour les 5 cartes en icônes (vélodrome,
+TIPE…) et liens vers les livrables publics.

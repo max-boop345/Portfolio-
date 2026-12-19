@@ -11,3 +11,5 @@ Append-only. Une entrée = une décision et sa raison, pas un résumé de sessio
 ### 2026-12-19 — Site statique poussé sur GitHub (main). Le site Netlify vocal-tartufo-07e727 n'a pas de déploiement auto : à lier au repo max-boop345/Portfolio- (Site settings > Build & deploy) ou à déployer manuellement (netlify deploy --prod --dir=.).
 
 ### 2026-12-19 — Déployé sur Netlify (vocal-tartufo-07e727, deploy 6b2680e5) via npx @netlify/mcp avec le proxy-path du connecteur. Site vérifié en prod : titre, libs locales, 5 visuels animés, canvas 3D, typed text OK. make test = 48 contrôles.
+
+### 2026-12-19 — Refonte contenu selon CV (Tour Radar/vélodrome/Bétonlab/TIPE/BE1), animations IA bannies de AGENTS.md et supprimées, FA localisé en structure canonique css/+webfonts/, favicon SVG, fix menu mobile .nav-links.active. 3 revues visuelles ego-browser : verdict PRÊT. make test = 55 contrôles.

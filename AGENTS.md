@@ -69,12 +69,15 @@ tags. Les seules animations acceptées : transitions hover/focus, reveal au
 scroll, et les démos interactives (Dijkstra, fourmis) qui sont le contenu
 lui-même, pas de la décoration.
 
-### Réseau obligatoire, et une dépendance morte
+### Réseau : seule Google Fonts reste externe
 
-`index.html` charge three.js, Typed.js, Font Awesome et Google Fonts ;
-`projects.html` ajoute p5.js. Hors ligne, `Typed` est indéfini et la ligne
-animée du hero reste vide, sans autre signal qu'une erreur console. p5.js n'est
-utilisé par aucun script local : le retirer ne casse rien et allège la page.
+three.js, Typed.js et Font Awesome sont hébergés en local dans
+`assets/vendor/` (Font Awesome en structure canonique
+`assets/vendor/fontawesome/css/` + `assets/vendor/fontawesome/webfonts/`,
+sinon les `url(../webfonts/…)` du CSS 404) ; hors ligne, des fallbacks existent
+(texte statique si `Typed` absent, dégradé si `THREE` absent, police système
+si Montserrat n'arrive pas). Seule la police Google Fonts (Montserrat) vient
+encore du CDN, avec la pile de fallbacks système dans `--font-family`.
 
 ### `projects/` est publié tel quel
 
