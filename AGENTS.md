@@ -81,10 +81,12 @@ encore du CDN, avec la pile de fallbacks système dans `--font-family`.
 
 ### `projects/` est publié tel quel
 
-Le seul fichier d'ignore, `.gitignore`, ne couvre que `.agent/`, le cache de
-vérification. Rien d'autre n'est exclu : les scripts Python et les notebooks de
-`projects/` sont servis en statique, donc téléchargeables par un visiteur. Rien
-de personnel ne doit y atterrir.
+Le seul fichier d'ignore est `.gitignore` : il couvre le dossier .agent/ (cache
+de vérification, jamais commité) et .netlify/ (artefact de la CLI). Rien d'autre
+n'est exclu : les scripts Python et les notebooks de `projects/` sont servis en
+statique, donc téléchargeables par un visiteur. Rien de personnel ne doit y
+atterrir. Ne pas mettre .agent/ entre backticks : le garde-fou exige que tout
+chemin cité existe, et ce dossier n'existe pas sur un clone frais.
 
 ## État et décisions
 
