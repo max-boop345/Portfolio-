@@ -15,3 +15,5 @@ Append-only. Une entrée = une décision et sa raison, pas un résumé de sessio
 ### 2026-12-19 — Refonte contenu selon CV (Tour Radar/vélodrome/Bétonlab/TIPE/BE1), animations IA bannies de AGENTS.md et supprimées, FA localisé en structure canonique css/+webfonts/, favicon SVG, fix menu mobile .nav-links.active. 3 revues visuelles ego-browser : verdict PRÊT. make test = 55 contrôles.
 
 ### 2026-12-19 — Push main fait via token trousseau (askpass, jamais affiché) : force-with-lease a écrasé les 2 commits de test API (binaire corrompu), binaires vérifiés fidèles par md5. CI GitHub Actions verte (check success, 55 contrôles + garde-fou sur clone frais). Prod Netlify à jour (deploy 6b268c85).
+
+### 2026-12-19 — netlify.toml ajouté (publish=racine, cache immutable sur assets/vendor). Le lien repo GitHub↔Netlify nécessite l'App Netlify installée sur le repo (OAuth UI) : non faisable par API. Procédure documentée dans now.md.

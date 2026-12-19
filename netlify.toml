@@ -1,0 +1,18 @@
+# Netlify — site 100 % statique, publié depuis la racine du dépôt.
+# À utiliser quand le repo GitHub sera lié au site (deploys auto sur push main).
+
+[build]
+  command = ""
+  publish = "."
+
+# Assets vendored immuables : cache long côté CDN/navigateur
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML toujours revalidé
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
