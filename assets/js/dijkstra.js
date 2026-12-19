@@ -1,4 +1,8 @@
 // ===== Dijkstra's Algorithm Visualizer =====
+// Enveloppé dans une IIFE : `projects.html` charge aussi ants.js, et les deux
+// scripts classiques partagent la portée globale — deux `let` du même nom et
+// le second script échoue silencieusement.
+(function () {
 
 // Canvas and context
 let dijkstraCanvas, dijkstraCtx;
@@ -28,6 +32,11 @@ const BG_COLOR = '#1E1E1E';
 let isAnimating = false;
 let animationQueue = [];
 let animationIndex = 0;
+let animationDelay = 1000; // ms entre deux étapes, réglable via le slider
+
+// Listeners : attachés une seule fois. initDijkstra est rappelé par le bouton
+// Reset, et réattacher les handlers à chaque appel multiplierait les clics.
+let listenersCanvas = null;
 
 // ===== Node Class =====
 class Node {
@@ -256,7 +265,7 @@ function drawAnimationStep() {
     animationIndex++;
     
     if (isAnimating) {
-        setTimeout(drawAnimationStep, 1000);
+        setTimeout(drawAnimationStep, animationDelay);
     }
 }
 
@@ -320,8 +329,13 @@ function handleCanvasMove(e) {
     // Check if hovering over a node
     const hoveredNode = nodes.find(node => node.containsPoint(x, y));
     if (hoveredNode !== selectedNode) {
-        selectedNode = hoveredNode;
-        drawGraph();
+        // Pendant la création d'une arête, le nœud source reste sélectionné :
+        // sinon le premier mousemove hors nœud annule la sélection et le clic
+        // suivant ne crée plus l'arête (bouton « Add Edge » inutilisable).
+        if (!isAddingEdge) {
+            selectedNode = hoveredNode;
+            drawGraph();
+        }
     }
 }
 
@@ -332,13 +346,24 @@ function initDijkstra() {
     
     dijkstraCtx = dijkstraCanvas.getContext('2d');
     
-    // Set canvas size
-    dijkstraCanvas.width = dijkstraCanvas.parentElement.clientWidth;
+    // Set canvas size : le bitmap doit correspondre à la taille affichée.
+    // Le parent .demo-canvas a un padding, donc son clientWidth (padding inclus)
+    // est plus large que le canvas affiché par `width: 100%` (content-box) ;
+    // getBoundingClientRect() donne la vraie taille d'affichage. Le rect se
+    // lit AVANT de changer width.
+    dijkstraCanvas.width = Math.round(dijkstraCanvas.getBoundingClientRect().width);
     dijkstraCanvas.height = 500;
     
-    // Add event listeners
-    dijkstraCanvas.addEventListener('click', handleCanvasClick);
-    dijkstraCanvas.addEventListener('mousemove', handleCanvasMove);
+    // Add event listeners : une seule fois pour un même canvas.
+    if (listenersCanvas !== dijkstraCanvas) {
+        dijkstraCanvas.addEventListener('click', handleCanvasClick);
+        dijkstraCanvas.addEventListener('mousemove', handleCanvasMove);
+        listenersCanvas = dijkstraCanvas;
+    }
+    
+    // animationDelay démarre à la valeur du slider (2000 → rapide, 100 → lent)
+    const speedSlider = document.getElementById('dijkstra-speed');
+    if (speedSlider) animationDelay = 2100 - parseInt(speedSlider.value, 10);
     
     // Initialize with some nodes
     nodes = [];
@@ -414,6 +439,67 @@ function runDijkstra() {
     drawAnimationStep();
 }
 
+// Génère un graphe aléatoire avec 6 à 9 nœuds
+function randomGraphDijkstra() {
+    if (isAnimating) return;
+    if (!dijkstraCanvas) return; // rien à dessiner sans canvas
+    
+    nodes = [];
+    edges = [];
+    selectedNode = null;
+    isAddingEdge = false;
+    startNode = null;
+    endNode = null;
+    animationQueue = [];
+    animationIndex = 0;
+    
+    const count = 6 + Math.floor(Math.random() * 4); // 6 à 9 nœuds
+    const w = dijkstraCanvas.width;
+    const h = dijkstraCanvas.height;
+    
+    for (let i = 0; i < count; i++) {
+        const x = 50 + Math.random() * (w - 100);
+        const y = 50 + Math.random() * (h - 100);
+        nodes.push(new Node(x, y, String.fromCharCode(65 + i)));
+    }
+    
+    // Connecter chaque nœud à au moins un voisin proche pour garantir la connexité
+    for (let i = 0; i < count; i++) {
+        const j = (i + 1) % count;
+        const weight = 1 + Math.floor(Math.random() * 10);
+        const edge = new Edge(nodes[i], nodes[j], weight);
+        edges.push(edge);
+        nodes[i].connections.push({ node: nodes[j], weight });
+        nodes[j].connections.push({ node: nodes[i], weight });
+    }
+    
+    // Ajouter quelques arêtes supplémentaires aléatoires
+    const extra = 3 + Math.floor(Math.random() * 4);
+    for (let k = 0; k < extra; k++) {
+        const a = Math.floor(Math.random() * count);
+        const b = Math.floor(Math.random() * count);
+        if (a !== b && !nodes[a].connections.some(c => c.node === nodes[b])) {
+            const weight = 1 + Math.floor(Math.random() * 10);
+            const edge = new Edge(nodes[a], nodes[b], weight);
+            edges.push(edge);
+            nodes[a].connections.push({ node: nodes[b], weight });
+            nodes[b].connections.push({ node: nodes[a], weight });
+        }
+    }
+    
+    startNode = nodes[0];
+    endNode = nodes[count - 1];
+    drawGraph();
+}
+
+// Efface le chemin affiché sans toucher au graphe
+function clearPathDijkstra() {
+    if (isAnimating) return;
+    animationQueue = [];
+    animationIndex = 0;
+    drawGraph();
+}
+
 // Initialize when DOM is loaded
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initDijkstra);
@@ -423,11 +509,41 @@ if (document.readyState === 'loading') {
 
 // Handle window resize
 window.addEventListener('resize', () => {
-    if (dijkstraCanvas) {
-        dijkstraCanvas.width = dijkstraCanvas.parentElement.clientWidth;
-        dijkstraCanvas.height = 500;
-        if (!isAnimating) {
-            drawGraph();
-        }
+    if (!dijkstraCanvas) return;
+    // La taille affichée se lit avant tout changement de width (C3), puis les
+    // coordonnées des nœuds sont rescalées proportionnellement pour rester
+    // dans le nouveau canvas (S9).
+    const oldWidth = dijkstraCanvas.width;
+    const rect = dijkstraCanvas.getBoundingClientRect();
+    const newWidth = Math.round(rect.width);
+    if (newWidth === oldWidth) return;
+    dijkstraCanvas.width = newWidth;
+    dijkstraCanvas.height = 500;
+    if (oldWidth > 0) {
+        const factor = newWidth / oldWidth;
+        nodes.forEach(node => {
+            node.x = Math.max(NODE_RADIUS, Math.min(newWidth - NODE_RADIUS, node.x * factor));
+        });
+    }
+    if (!isAnimating) {
+        drawGraph();
     }
 });
+
+// ===== Fonctions globales pour les onclick= du HTML =====
+window.initDijkstra = initDijkstra;
+window.addNodeDijkstra = addNodeDijkstra;
+window.addEdgeDijkstra = addEdgeDijkstra;
+window.runDijkstra = runDijkstra;
+window.randomGraphDijkstra = randomGraphDijkstra;
+window.clearPathDijkstra = clearPathDijkstra;
+
+// Slider de vitesse d'animation
+document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'dijkstra-speed') {
+        // 2000 → rapide (100ms), 100 → lent (2000ms) : on inverse
+        animationDelay = 2100 - parseInt(e.target.value, 10);
+    }
+});
+
+})();

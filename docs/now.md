@@ -1,10 +1,9 @@
 # En cours
 
-Date : 2026-12-17
+Date : 2026-12-19
 
-Rendre le portfolio exploitable par un agent : garde-fou et état de session installés, deux bugs ouverts à trancher.
+Pimp du portfolio : visuels animés CSS sur les cartes projets, démos enrichies (Random Graph / Clear Path / slider vitesse pour Dijkstra, Pause / slider vitesse / compteur de livraisons pour les fourmis), three.js et typed.js hébergés en local dans assets/vendor/ avec fallbacks hors ligne, accessibilité (prefers-reduced-motion, focus-visible), vrais liens (GitHub, LinkedIn, mailto), formulaire en mailto: dynamique. Revue par sous-agent en cours, puis commit + push + vérif du redéploiement Netlify.
 
 ## Bloqué
 
-Rien. Décision en attente : appliquer ou non le correctif IIFE sur
-`assets/js/threejs-bg.js`, qui fait échouer `scripts/check_site.py`.
+Rien. En attente : revue (reviewer) puis commit/push.

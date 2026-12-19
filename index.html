@@ -6,7 +6,6 @@
     <title>Maxime Novo Frelicot | Portfolio</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -21,7 +20,7 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <a href="#" class="logo">MNF</a>
+            <a href="#home" class="logo">MNF</a>
             <ul class="nav-links">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -59,9 +58,9 @@
                     </div>
                 </div>
                 <div class="hero-social">
-                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                    <a href="https://github.com/max-boop345" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/maxime-novo-frelicot" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:maxime.novofrelicot@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
         </div>
@@ -198,8 +197,10 @@
                 <!-- Project 1: Bowling Ball -->
                 <div class="project-card" data-aos="fade-up">
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-bowling-ball"></i>
+                        <div class="project-visual visual-bowling">
+                            <div class="lane"></div>
+                            <div class="ball"></div>
+                            <div class="trail"></div>
                         </div>
                     </div>
                     <div class="project-info">
@@ -216,8 +217,11 @@
                 <!-- Project 2: Lunar Space Elevator -->
                 <div class="project-card" data-aos="fade-up">
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-rocket"></i>
+                        <div class="project-visual visual-elevator">
+                            <div class="moon"></div>
+                            <div class="cable"></div>
+                            <div class="climber"></div>
+                            <div class="earth-hint"></div>
                         </div>
                     </div>
                     <div class="project-info">
@@ -234,8 +238,10 @@
                 <!-- Project 3: Rocket Trajectory -->
                 <div class="project-card" data-aos="fade-up">
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-space-shuttle"></i>
+                        <div class="project-visual visual-rocket">
+                            <div class="orbit"></div>
+                            <div class="planet"></div>
+                            <div class="rocket"></div>
                         </div>
                     </div>
                     <div class="project-info">
@@ -252,8 +258,17 @@
                 <!-- Project 4: Dijkstra's Algorithm -->
                 <div class="project-card" data-aos="fade-up">
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-project-diagram"></i>
+                        <div class="project-visual visual-dijkstra">
+                            <svg viewBox="0 0 200 120" class="mini-graph">
+                                <line x1="30" y1="90" x2="80" y2="30" class="edge"/>
+                                <line x1="30" y1="90" x2="100" y2="95" class="edge path-edge"/>
+                                <line x1="80" y1="30" x2="160" y2="40" class="edge path-edge"/>
+                                <line x1="100" y1="95" x2="160" y2="40" class="edge"/>
+                                <circle cx="30" cy="90" r="10" class="node node-start"/>
+                                <circle cx="80" cy="30" r="10" class="node"/>
+                                <circle cx="100" cy="95" r="10" class="node node-visited"/>
+                                <circle cx="160" cy="40" r="10" class="node node-end"/>
+                            </svg>
                         </div>
                     </div>
                     <div class="project-info">
@@ -271,14 +286,20 @@
                 <!-- Project 5: Ant Colony -->
                 <div class="project-card" data-aos="fade-up">
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-bug"></i>
+                        <div class="project-visual visual-ants">
+                            <div class="ant-nest"></div>
+                            <div class="ant-food"></div>
+                            <div class="ant-trail t1"></div>
+                            <div class="ant-trail t2"></div>
+                            <div class="ant a1"></div>
+                            <div class="ant a2"></div>
+                            <div class="ant a3"></div>
                         </div>
                     </div>
                     <div class="project-info">
                         <div class="project-tags">
                             <span class="tag">JavaScript</span>
-                            <span class="tag">p5.js</span>
+                            <span class="tag">Canvas 2D</span>
                             <span class="tag">AI</span>
                         </div>
                         <h3>Ant Colony Optimization</h3>
@@ -316,23 +337,26 @@
                             <i class="fas fa-envelope"></i>
                             <div>
                                 <h4>Email</h4>
-                                <p>[Your Email]</p>
+                                <p><a href="mailto:maxime.novofrelicot@gmail.com">maxime.novofrelicot@gmail.com</a></p>
                             </div>
                         </div>
                     </div>
                     <div class="social-links">
-                        <a href="#" class="social-link-large"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="#" class="social-link-large"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/max-boop345" target="_blank" rel="noopener noreferrer" class="social-link-large"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://www.linkedin.com/in/maxime-novo-frelicot" target="_blank" rel="noopener noreferrer" class="social-link-large"><i class="fab fa-linkedin"></i> LinkedIn</a>
                     </div>
                 </div>
-                <form class="contact-form" id="contact-form">
+                <form class="contact-form" id="contact-form" action="mailto:maxime.novofrelicot@gmail.com">
                     <div class="form-group">
+                        <label class="sr-only" for="name">Name</label>
                         <input type="text" id="name" name="name" placeholder="Your Name" required>
                     </div>
                     <div class="form-group">
+                        <label class="sr-only" for="email">Email</label>
                         <input type="email" id="email" name="email" placeholder="Your Email" required>
                     </div>
                     <div class="form-group">
+                        <label class="sr-only" for="message">Message</label>
                         <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Send Message</button>
@@ -348,10 +372,13 @@
         </div>
     </footer>
 
+    <!-- Three.js (chargé en fin de body : threejs-bg.js est un script classique
+         et doit voir THREE, sans defer ni async) -->
+    <script src="assets/vendor/three.min.js"></script>
     <!-- Three.js Script -->
     <script src="assets/js/threejs-bg.js"></script>
-    <!-- Typed.js for animated text -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <!-- Typed.js for animated text (hébergé localement, fallback si absent) -->
+    <script src="assets/vendor/typed.min.js"></script>
     <!-- Main Script -->
     <script src="assets/js/main.js"></script>
 </body>

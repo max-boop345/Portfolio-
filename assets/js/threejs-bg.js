@@ -3,10 +3,16 @@
 // niveau module d'un script classique, et faisait rejeter tout le fichier.
 (function () {
 
-// Check if the container exists
+// Respect de prefers-reduced-motion : un rendu statique au lieu d'une boucle.
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Check if the container exists, or if Three.js failed to load (offline)
 const container = document.getElementById('threejs-container');
-if (!container) {
-    console.warn('Three.js container not found. Skipping 3D animation.');
+if (!container || typeof THREE === 'undefined') {
+    if (container) {
+        // Fallback visuel : dégradé animé à la place du pont 3D
+        container.style.background = 'radial-gradient(ellipse at 50% 120%, rgba(37,99,235,0.25) 0%, transparent 60%)';
+    }
     return;
 }
 
@@ -158,8 +164,12 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-// Start animation
-animate();
+// Start animation : prefers-reduced-motion → une seule image statique.
+if (REDUCED) {
+    renderer.render(scene, camera);
+} else {
+    animate();
+}
 
 // ===== Cleanup on Page Navigation =====
 window.addEventListener('beforeunload', () => {

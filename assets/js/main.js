@@ -1,5 +1,15 @@
 // ===== Main JavaScript =====
 
+// Signal « JS actif » pour le CSS : html.js [data-aos] part masqué et ne se
+// révèle qu'au scroll via .aos-animate. Sans JS (pas de classe), le contenu
+// reste visible — dégradation gracieuse. À poser en premier, avant tout le
+// reste, pour éviter un flash de contenu non masqué.
+document.documentElement.classList.add('js');
+
+// Respect de prefers-reduced-motion : les animations JS se contentent d'un
+// état statique quand l'utilisateur demande moins de mouvement.
+const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // ===== Loading Screen =====
 window.addEventListener('load', () => {
     const loader = document.querySelector('.loader');
@@ -84,6 +94,13 @@ function initTypedText() {
     const typedElement = document.querySelector('.typed-text');
     if (!typedElement) return;
     
+    // Fallback hors ligne : si Typed.js n'est pas chargé, texte statique.
+    // prefers-reduced-motion : texte statique, pas d'animation de frappe.
+    if (REDUCED_MOTION || typeof Typed === 'undefined') {
+        typedElement.textContent = 'Civil Engineering Student';
+        return;
+    }
+    
     const typed = new Typed(typedElement, {
         strings: [
             'Civil Engineering Student',
@@ -121,12 +138,21 @@ function initScrollAnimations() {
 }
 
 // ===== Form Submission =====
+// Fallback mailto: si le client mail n'est pas configuré, on avertit.
 const contactForm = document.getElementById('contact-form');
 
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
+        // Le submit natif (method/enctype mailto) est remplacé par une
+        // navigation explicite : selon les navigateurs, le corps text/plain
+        // généré par le submit pouvait écraser ou dupliquer celui ci-dessous.
         e.preventDefault();
-        alert('This is a placeholder form. To enable it, connect to a backend service like Formspree or Netlify Forms.');
+        const name = document.getElementById('name')?.value || '';
+        const email = document.getElementById('email')?.value || '';
+        const message = document.getElementById('message')?.value || '';
+        const subject = encodeURIComponent(`Portfolio contact — ${name}`);
+        const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+        window.location.href = `mailto:maxime.novofrelicot@gmail.com?subject=${subject}&body=${body}`;
     });
 }
 

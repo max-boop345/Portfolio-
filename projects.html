@@ -6,7 +6,6 @@
     <title>Projects | Maxime Novo Frelicot</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -51,7 +50,7 @@
                     </p>
                     <ul>
                         <li><strong>Click anywhere</strong> to add a node.</li>
-                        <li><strong>Click on a node</strong>, then click another node to add an edge.</li>
+                        <li><strong>Click a node</strong>, press <strong>'Add Edge'</strong>, then click a second node to connect them.</li>
                         <li><strong>Click "Run Dijkstra"</strong> to start the algorithm.</li>
                         <li>Watch as the algorithm explores the graph and finds the shortest path!</li>
                     </ul>
@@ -63,9 +62,14 @@
                 <div class="demo-canvas">
                     <div class="demo-controls">
                         <button onclick="initDijkstra()" class="btn btn-outline"><i class="fas fa-redo"></i> Reset</button>
-                        <button onclick="addNodeDijkstra()" class="btn btn-outline"><i class="fas fa-plus"></i> Add Node</button>
+                        <button onclick="randomGraphDijkstra()" class="btn btn-outline"><i class="fas fa-dice"></i> Random Graph</button>
                         <button onclick="addEdgeDijkstra()" class="btn btn-outline"><i class="fas fa-link"></i> Add Edge</button>
+                        <button onclick="clearPathDijkstra()" class="btn btn-outline"><i class="fas fa-eraser"></i> Clear Path</button>
                         <button onclick="runDijkstra()" class="btn btn-primary"><i class="fas fa-play"></i> Run Dijkstra</button>
+                    </div>
+                    <div class="demo-slider">
+                        <label for="dijkstra-speed">Speed:</label>
+                        <input type="range" id="dijkstra-speed" min="100" max="2000" value="1000" step="100">
                     </div>
                     <canvas id="dijkstra-canvas" width="800" height="500"></canvas>
                 </div>
@@ -100,7 +104,15 @@
                 </div>
                 <div class="demo-canvas">
                     <div class="demo-controls">
-                        <button onclick="resetAnts()" class="btn btn-outline"><i class="fas fa-redo"></i> Reset Simulation</button>
+                        <button onclick="toggleAnts()" class="btn btn-outline" id="ants-toggle"><i class="fas fa-pause"></i> Pause</button>
+                        <button onclick="resetAnts()" class="btn btn-outline"><i class="fas fa-redo"></i> Reset</button>
+                    </div>
+                    <div class="demo-slider">
+                        <label for="ants-speed">Speed:</label>
+                        <input type="range" id="ants-speed" min="1" max="5" value="2" step="0.5">
+                    </div>
+                    <div class="demo-stats-bar">
+                        <span id="ants-deliveries">Deliveries: 0</span>
                     </div>
                     <div id="ants-canvas"></div>
                 </div>

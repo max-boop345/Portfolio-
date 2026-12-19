@@ -1,4 +1,7 @@
 // ===== Ant Colony Optimization Simulation =====
+// Enveloppé dans une IIFE : `projects.html` charge aussi dijkstra.js, et les
+// deux scripts classiques partagent la portée globale.
+(function () {
 
 // Canvas setup
 let antsCanvas, antsCtx;
@@ -7,8 +10,9 @@ let antsCanvas, antsCtx;
 const NUM_ANTS = 25;
 const PHEROMONE_EVAPORATION = 0.95;
 const PHEROMONE_DEPOSIT = 0.15;
-const ANT_SPEED = 2;
+let ANT_SPEED = 2; // modifiable via le slider de vitesse
 const GRID_SIZE = 15;
+let deliveries = 0; // compteur de nourriture ramenée au nid
 
 // World dimensions
 let worldWidth = 800;
@@ -30,6 +34,10 @@ let obstacles = [];
 // Animation state
 let isRunning = true;
 let lastTime = 0;
+let rafId = null; // frame rAF en attente : annulée avant tout reset/pause
+
+// Respect de prefers-reduced-motion : une frame statique au lieu d'une boucle.
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ===== Ant Class =====
 class Ant {
@@ -60,6 +68,9 @@ class Ant {
             } else {
                 this.carriesFood = false;
                 this.target = food;
+                deliveries++; // une livraison de plus au nid
+                const el = document.getElementById('ants-deliveries');
+                if (el) el.textContent = 'Deliveries: ' + deliveries;
             }
             this.path = [];
         } else {
@@ -227,11 +238,14 @@ function drawNestAndFood() {
 
 // ===== Main Animation Loop =====
 function animateAnts(timestamp) {
-    if (!isRunning) return;
+    if (!isRunning) {
+        rafId = null;
+        return;
+    }
     
     const deltaTime = timestamp - lastTime;
     if (deltaTime < 16) { // ~60fps
-        requestAnimationFrame(animateAnts);
+        rafId = requestAnimationFrame(animateAnts);
         return;
     }
     lastTime = timestamp;
@@ -268,7 +282,35 @@ function animateAnts(timestamp) {
     }
     
     // Continue animation
-    requestAnimationFrame(animateAnts);
+    rafId = requestAnimationFrame(animateAnts);
+}
+
+// ===== Loop Management =====
+// Annule la frame déjà planifiée : sinon elle s'exécute après un reset/pause,
+// voit isRunning === true et relance une seconde boucle requestAnimationFrame.
+function stopAntsLoop() {
+    if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+    }
+}
+
+function startAntsLoop() {
+    stopAntsLoop();
+    lastTime = 0;
+    rafId = requestAnimationFrame(animateAnts);
+}
+
+// Image fixe de la simulation : mode prefers-reduced-motion, pause et resize.
+function drawStaticFrame() {
+    antsCtx.fillStyle = '#1E1E1E';
+    antsCtx.fillRect(0, 0, worldWidth, worldHeight);
+    drawPheromones();
+    drawObstacles();
+    drawNestAndFood();
+    for (const ant of ants) {
+        ant.draw();
+    }
 }
 
 // ===== Setup Function =====
@@ -297,29 +339,70 @@ function setupAnts() {
     initObstacles();
     
     // Start animation
-    isRunning = true;
     lastTime = 0;
-    requestAnimationFrame(animateAnts);
+    if (REDUCED) {
+        // prefers-reduced-motion : une frame statique, pas de boucle.
+        isRunning = false;
+        drawStaticFrame();
+        updateToggleButton();
+    } else {
+        isRunning = true;
+        startAntsLoop();
+    }
 }
 
 // ===== Reset Function =====
 function resetAnts() {
     if (!antsCanvas) return;
     
+    // Annule la frame déjà planifiée avant de relancer : sinon elle s'exécute
+    // après le reset, voit isRunning === true et duplique la boucle rAF.
+    stopAntsLoop();
     isRunning = false;
     
-    // Clear canvas
-    antsCtx.fillStyle = '#1E1E1E';
-    antsCtx.fillRect(0, 0, worldWidth, worldHeight);
-    
     // Reinitialize
+    deliveries = 0;
+    const el = document.getElementById('ants-deliveries');
+    if (el) el.textContent = 'Deliveries: 0';
     initPheromones();
     initAnts();
     
-    // Restart animation
-    isRunning = true;
     lastTime = 0;
-    requestAnimationFrame(animateAnts);
+    if (REDUCED) {
+        // prefers-reduced-motion : une frame statique, pas de boucle.
+        drawStaticFrame();
+        updateToggleButton();
+    } else {
+        isRunning = true;
+        updateToggleButton();
+        startAntsLoop();
+    }
+}
+
+// ===== Pause / Reprise =====
+function toggleAnts() {
+    if (!antsCanvas) return;
+    isRunning = !isRunning;
+    updateToggleButton();
+    if (isRunning) {
+        if (REDUCED) {
+            // prefers-reduced-motion : une frame statique, pas de boucle.
+            drawStaticFrame();
+        } else {
+            startAntsLoop();
+        }
+    } else {
+        // La pause annule aussi la frame déjà planifiée.
+        stopAntsLoop();
+    }
+}
+
+function updateToggleButton() {
+    const btn = document.getElementById('ants-toggle');
+    if (!btn) return;
+    btn.innerHTML = isRunning
+        ? '<i class="fas fa-pause"></i> Pause'
+        : '<i class="fas fa-play"></i> Resume';
 }
 
 // ===== Handle Window Resize =====
@@ -335,14 +418,7 @@ function handleAntsResize() {
         
         // Redraw
         if (!isRunning) {
-            antsCtx.fillStyle = '#1E1E1E';
-            antsCtx.fillRect(0, 0, worldWidth, worldHeight);
-            drawPheromones();
-            drawObstacles();
-            drawNestAndFood();
-            for (const ant of ants) {
-                ant.draw();
-            }
+            drawStaticFrame();
         }
     }
 }
@@ -358,5 +434,15 @@ if (document.readyState === 'loading') {
     window.addEventListener('resize', handleAntsResize);
 }
 
-// Make resetAnts available globally
+// Make resetAnts / toggleAnts available globally (appelés par les onclick= du HTML)
 window.resetAnts = resetAnts;
+window.toggleAnts = toggleAnts;
+
+// Slider de vitesse des fourmis
+document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'ants-speed') {
+        ANT_SPEED = parseFloat(e.target.value);
+    }
+});
+
+})();

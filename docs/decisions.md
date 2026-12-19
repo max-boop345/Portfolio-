@@ -5,3 +5,5 @@ Append-only. Une entrée = une décision et sa raison, pas un résumé de sessio
 ### 2026-12-17 — Réglé core.precomposeunicode=false dans le clone : l'index stocke les noms accentués en NFD, git macOS compare en NFC et voyait neuf fichiers suivis comme non suivis.
 
 ### 2026-12-17 — Point d'entrée make test plutôt que patch du script vendorisé : les deux outils ne reconnaissent que des commandes connues, et un patch serait perdu au prochain recopiage.
+
+### 2026-12-19 — Libs three.js (r128) et typed.js (2.0.12) hébergées en local dans assets/vendor/ avec fallbacks (texte statique si Typed absent, dégradé si THREE absent) : le site doit rester lisible hors ligne. p5.js retiré de projects.html (chargé mais jamais utilisé). dijkstra.js et ants.js enveloppés en IIFE pour éviter les collisions de portée globale sur projects.html.
