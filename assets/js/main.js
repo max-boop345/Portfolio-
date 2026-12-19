@@ -97,15 +97,17 @@ function initTypedText() {
     // Fallback hors ligne : si Typed.js n'est pas chargé, texte statique.
     // prefers-reduced-motion : texte statique, pas d'animation de frappe.
     if (REDUCED_MOTION || typeof Typed === 'undefined') {
-        typedElement.textContent = 'Civil Engineering Student';
+        typedElement.textContent = 'ENPC Civil Engineering Student';
         return;
     }
     
     const typed = new Typed(typedElement, {
         strings: [
-            'Civil Engineering Student',
-            'MMC & Numerical Simulation Enthusiast',
-            'Future Structural Analysis Engineer'
+            'ENPC Civil Engineering Student',
+            'Architecture Double Degree — ENSA Paris-Malaquais',
+            'Structure & Parametric Design (Rhino / Grasshopper)',
+            'Python & Numerical Simulation',
+            'Seeking a 6-month structural internship — 2027'
         ],
         typeSpeed: 50,
         backSpeed: 30,
@@ -152,7 +154,7 @@ if (contactForm) {
         const message = document.getElementById('message')?.value || '';
         const subject = encodeURIComponent(`Portfolio contact — ${name}`);
         const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-        window.location.href = `mailto:maxime.novofrelicot@gmail.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:maxime.novo-frelicot@enpc.fr?subject=${subject}&body=${body}`;
     });
 }
 

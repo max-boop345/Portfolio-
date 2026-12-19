@@ -465,7 +465,7 @@ img {
 
 .about-skills {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: var(--spacing-lg);
 }
 
@@ -617,246 +617,23 @@ img {
     overflow: hidden;
 }
 
-/* ===== Visuels animés des cartes projets (CSS pur) ===== */
-/* Conteneur de requêtes : les keyframes des cartes peuvent utiliser des
-   unités cqw (1% de la largeur) pour garder leurs proportions sur des
-   cartes de largeur variable. */
-.project-visual {
-    position: relative;
+/* ===== Visuels des cartes projets ===== */
+/* Règle anti-« façon IA » : pas de mini-scènes animées en CSS pur sur les
+   cartes projets. Un visuel de carte est statique et sobre — vraie capture
+   d'écran, icône discrète, ou fond uni avec les tags. Seules les
+   transitions hover/focus et le reveal au scroll restent autorisés, plus
+   les démos interactives qui sont le contenu lui-même. */
+.project-placeholder {
+    font-size: 3.5rem;
+    color: var(--accent-color);
+    opacity: 0.35;
+}
+
+.project-image img {
     width: 100%;
     height: 100%;
-    container-type: inline-size;
-}
-
-/* --- Bowling : boule qui roule sur une piste --- */
-.visual-bowling .lane {
-    position: absolute;
-    bottom: 30px;
-    left: 0;
-    right: 0;
-    height: 60px;
-    background: linear-gradient(180deg, #3d2f1f 0%, #2a1f14 100%);
-    border-top: 2px solid #5a4632;
-}
-.visual-bowling .ball {
-    position: absolute;
-    bottom: 78px;
-    left: 8%;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #6b7280, #1f2937 70%);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-    animation: bowl-roll 3s ease-in-out infinite alternate;
-}
-.visual-bowling .ball::after {
-    content: '';
-    position: absolute;
-    top: 6px; left: 8px;
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: #111;
-    box-shadow: 7px 3px 0 #111, 3px 8px 0 #111;
-}
-.visual-bowling .trail {
-    position: absolute;
-    bottom: 80px;
-    left: 0;
-    height: 3px;
-    width: 70%;
-    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.6));
-    transform: scaleX(0);
-    transform-origin: left center;
-    animation: bowl-trail 3s ease-in-out infinite alternate;
-}
-/* Les animations ne touchent plus aux propriétés de layout (left, width) :
-   uniquement transform, composittable par le navigateur. */
-@keyframes bowl-roll {
-    from { transform: translateX(0) rotate(0deg); }
-    to   { transform: translateX(245px) rotate(720deg); }
-}
-@keyframes bowl-trail {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-}
-/* Avec les container queries, le déplacement garde la proportion de la carte
-   (70% de sa largeur, comme l'ancien `left: 8% → 78%`). Le bloc @supports
-   ci-dessous sert de fallback px si elles ne sont pas disponibles. */
-@supports (container-type: inline-size) {
-    @keyframes bowl-roll {
-        from { transform: translateX(0) rotate(0deg); }
-        to   { transform: translateX(70cqw) rotate(720deg); }
-    }
-}
-
-/* --- Space elevator : câble Terre-Lune --- */
-.visual-elevator .moon {
-    position: absolute;
-    top: 15px;
-    right: 25px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #d1d5db, #6b7280 70%);
-    box-shadow: 0 0 15px rgba(209, 213, 219, 0.4);
-}
-.visual-elevator .cable {
-    position: absolute;
-    top: 35px;
-    bottom: 20px;
-    left: 50%;
-    width: 3px;
-    background: linear-gradient(180deg, #9ca3af, #4b5563);
-    transform: translateX(-50%);
-}
-.visual-elevator .climber {
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    width: 14px;
-    height: 20px;
-    margin-left: -7px;
-    background: var(--accent-color);
-    border-radius: 3px 3px 0 0;
-    box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
-    animation: elevator-climb 4s ease-in-out infinite alternate;
-}
-.visual-elevator .earth-hint {
-    position: absolute;
-    bottom: 8px;
-    left: 20px;
-    width: 30px;
-    height: 15px;
-    border-radius: 50% 50% 0 0;
-    background: radial-gradient(ellipse at center, #3b82f6, #1e3a8a);
-}
-/* L'ascension n'anime plus bottom : un translateY fixe (le visuel fait 200px
-   de haut, l'ancien `bottom: calc(100% - 75px)` valait -105px). */
-@keyframes elevator-climb {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-105px); }
-}
-
-/* --- Fusée : orbite autour d'une planète --- */
-.visual-rocket .planet {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 50px;
-    height: 50px;
-    margin: -25px 0 0 -25px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #60a5fa, #1e40af 75%);
-    box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
-}
-.visual-rocket .orbit {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 150px;
-    height: 90px;
-    margin: -45px 0 0 -75px;
-    border: 1px dashed rgba(160, 160, 160, 0.4);
-    border-radius: 50%;
-}
-.visual-rocket .rocket {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0; height: 0;
-    animation: orbit 6s linear infinite;
-    transform-origin: 0 0;
-}
-.visual-rocket .rocket::before {
-    content: '🚀';
-    position: absolute;
-    font-size: 20px;
-    transform: translate(-10px, -10px) rotate(90deg);
-}
-@keyframes orbit {
-    from { transform: rotate(0deg) translateX(75px) rotate(0deg); }
-    to   { transform: rotate(360deg) translateX(75px) rotate(-360deg); }
-}
-
-/* --- Dijkstra : mini-graphe SVG --- */
-.visual-dijkstra .mini-graph {
-    width: 80%;
-    height: 80%;
-}
-.mini-graph .edge {
-    stroke: #4a5568;
-    stroke-width: 2;
-}
-.mini-graph .path-edge {
-    stroke: var(--warning-color);
-    stroke-width: 3;
-    stroke-dasharray: 6 3;
-    animation: dash-flow 1.5s linear infinite;
-}
-.mini-graph .node {
-    fill: var(--accent-color);
-    stroke: #fff;
-    stroke-width: 2;
-}
-.mini-graph .node-start { fill: var(--success-color); }
-.mini-graph .node-end { fill: var(--error-color); }
-.mini-graph .node-visited { fill: #8b5cf6; }
-@keyframes dash-flow {
-    to { stroke-dashoffset: -18; }
-}
-
-/* --- Fourmis : nid, nourriture et trajets --- */
-.visual-ants .ant-nest {
-    position: absolute;
-    bottom: 30px;
-    left: 25px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, #4a5568, #2d3748);
-    border: 2px solid #718096;
-}
-.visual-ants .ant-food {
-    position: absolute;
-    top: 30px;
-    right: 25px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, #fbbf24, #d97706);
-    box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
-}
-.visual-ants .ant-trail {
-    position: absolute;
-    height: 3px;
-    background: rgba(16, 185, 129, 0.5);
-    border-radius: 2px;
-    transform-origin: left center;
-}
-.visual-ants .t1 { bottom: 48px; left: 55px; width: 90px; transform: rotate(-25deg); }
-.visual-ants .t2 { bottom: 55px; left: 60px; width: 100px; transform: rotate(-35deg); opacity: 0.6; }
-.visual-ants .ant {
-    position: absolute;
-    top: 145px;
-    left: 45px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent-light);
-}
-.visual-ants .a1 { animation: ant-walk1 3s ease-in-out infinite alternate; }
-.visual-ants .a2 { animation: ant-walk2 3.5s ease-in-out infinite alternate; }
-.visual-ants .a3 { animation: ant-walk1 4s ease-in-out infinite alternate-reverse; background: var(--error-color); }
-/* Les fourmis partent d'une position de base fixe (près du nid) et se
-   déplacent uniquement via transform: translate — interpoler top/right/
-   bottom/left depuis `auto` provoquait une téléportation à 50% du cycle. */
-@keyframes ant-walk1 {
-    from { transform: translate(0, 0); }
-    to   { transform: translate(170px, -110px); }
-}
-@keyframes ant-walk2 {
-    from { transform: translate(0, 0); }
-    to   { transform: translate(185px, -95px); }
+    object-fit: cover;
+    display: block;
 }
 
 .project-info {
@@ -1197,7 +974,9 @@ img {
         display: flex;
     }
     
-    .navbar.scrolled .nav-links {
+    /* Menu mobile : ouvert UNIQUEMENT via .active (clic hamburger, piloté par
+       main.js) — jamais au seul scroll, sinon le menu s'ouvre tout seul. */
+    .nav-links.active {
         display: flex;
         position: absolute;
         top: 100%;

@@ -59,6 +59,16 @@ signaler. Même mécanisme pour les `onclick=` du HTML, qui n'appellent que des
 globales : renommer une fonction casse le bouton silencieusement, ce que
 `scripts/check_site.py` rattrape.
 
+### Pas d'animations procédurales « façon IA »
+
+Les mini-scenes animées en CSS pur sur les cartes projets (boule qui roule,
+fusée en orbite, ascenseur lunaire, fourmis qui marchent…) donnent un rendu
+généré/IA cheap — à bannir. Un visuel de carte projet doit être statique et
+sobre : icône discrète, vraie capture d'écran, ou simple fond uni avec les
+tags. Les seules animations acceptées : transitions hover/focus, reveal au
+scroll, et les démos interactives (Dijkstra, fourmis) qui sont le contenu
+lui-même, pas de la décoration.
+
 ### Réseau obligatoire, et une dépendance morte
 
 `index.html` charge three.js, Typed.js, Font Awesome et Google Fonts ;
@@ -84,6 +94,15 @@ session qui vieillit dans ce fichier est suivi contre le code.
 python3 scripts/session_context.py status --root .   # ce que verra la session suivante
 python3 scripts/session_context.py note "ce qui a été choisi, et pourquoi"
 ```
+
+## Revue visuelle obligatoire avant de conclure
+
+Avant de déclarer un changement de site terminé, demander à un sous-agent
+ayant la vision de relire le site avec `ego-browser` (charger le skill
+`ego-browser`, ouvrir la page en local via `make serve`, prendre des
+captures, scroller les sections) et de donner un feedback visuel structuré
+(ce qui rend bien, ce qui fait cheap/IA, ce qui est cassé). Pas de livraison
+sans ce retour.
 
 ## Doute ou blocage
 
