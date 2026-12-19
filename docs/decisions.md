@@ -7,3 +7,5 @@ Append-only. Une entrée = une décision et sa raison, pas un résumé de sessio
 ### 2026-12-17 — Point d'entrée make test plutôt que patch du script vendorisé : les deux outils ne reconnaissent que des commandes connues, et un patch serait perdu au prochain recopiage.
 
 ### 2026-12-19 — Libs three.js (r128) et typed.js (2.0.12) hébergées en local dans assets/vendor/ avec fallbacks (texte statique si Typed absent, dégradé si THREE absent) : le site doit rester lisible hors ligne. p5.js retiré de projects.html (chargé mais jamais utilisé). dijkstra.js et ants.js enveloppés en IIFE pour éviter les collisions de portée globale sur projects.html.
+
+### 2026-12-19 — Site statique poussé sur GitHub (main). Le site Netlify vocal-tartufo-07e727 n'a pas de déploiement auto : à lier au repo max-boop345/Portfolio- (Site settings > Build & deploy) ou à déployer manuellement (netlify deploy --prod --dir=.).
