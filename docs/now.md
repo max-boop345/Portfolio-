@@ -2,16 +2,16 @@
 
 Date : 2026-12-19
 
-Pimp du portfolio livré sur GitHub (main) : visuels animés CSS, démos enrichies
-(Random Graph / Clear Path / vitesse pour Dijkstra, Pause / vitesse / compteur
-pour les fourmis), three.js + typed.js en local avec fallbacks hors ligne,
-accessibilité (prefers-reduced-motion, focus-visible), vrais liens GitHub /
-LinkedIn / mailto, formulaire mailto: dynamique. Revue par sous-agent + 49 tests
-comportementaux TDD hors dépôt ; make test = 48 contrôles OK.
+Portfolio pimpé et DÉPLOYÉ sur https://vocal-tartufo-07e727.netlify.app
+(deploy 6b2680e5c63f0ee4b1ef7e23, 2026-12-19). Visuels animés CSS sur les 5
+cartes, démos Dijkstra (Random Graph / Clear Path / vitesse) et fourmis
+(Pause / vitesse / compteur de livraisons), three.js + typed.js en local
+avec fallbacks hors ligne, accessibilité (prefers-reduced-motion CSS+JS,
+focus-visible, labels sr-only), vrais liens GitHub / LinkedIn / mailto,
+formulaire mailto: dynamique. Revue sous-agent + 49 tests TDD hors dépôt ;
+make test = 48 contrôles OK. Code sur GitHub main (max-boop345/Portfolio-).
 
 ## Bloqué
 
-Déploiement Netlify : le site vocal-tartufo-07e727 n'est pas lié en continu au
-repo GitHub (dernier deploy = 2026-08-05). À faire côté UI Netlify : lier le
-repo max-boop345/Portfolio- (branche main) pour des deploys auto à chaque push,
-ou déployer manuellement : `netlify deploy --prod --dir=.` depuis la racine.
+Rien. Optionnel : lier le repo GitHub au site Netlify pour des deploys auto
+à chaque push (Site settings > Build & deploy > Link repository).
