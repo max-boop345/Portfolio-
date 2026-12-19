@@ -17,3 +17,5 @@ Append-only. Une entrée = une décision et sa raison, pas un résumé de sessio
 ### 2026-12-19 — Push main fait via token trousseau (askpass, jamais affiché) : force-with-lease a écrasé les 2 commits de test API (binaire corrompu), binaires vérifiés fidèles par md5. CI GitHub Actions verte (check success, 55 contrôles + garde-fou sur clone frais). Prod Netlify à jour (deploy 6b268c85).
 
 ### 2026-12-19 — netlify.toml ajouté (publish=racine, cache immutable sur assets/vendor). Le lien repo GitHub↔Netlify nécessite l'App Netlify installée sur le repo (OAuth UI) : non faisable par API. Procédure documentée dans now.md.
+
+### 2026-12-19 — Démos refaites (monde adaptatif, vraie ACO, start/end modifiables, drag, stats) — 46 tests TDD + revue ego-browser PRÊT. Cartes : Bétonlab supprimé, vraies images vélodrome + TIPE, Tour Radar en icône en attendant la nouvelle photo de Maxime. Déployé Netlify 6b26a14a, pushé GitHub 4ca9b91.

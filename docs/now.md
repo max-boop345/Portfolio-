@@ -2,22 +2,21 @@
 
 Date : 2026-12-19
 
-Portfolio refondu selon le CV, pushé sur GitHub (main = d9c5c46, CI verte :
-check success) et déployé sur Netlify (deploy 6b268c85,
-https://vocal-tartufo-07e727.netlify.app). 6 cartes projets (Tour Radar + vraie
-image, vélodrome, BétonlabFree, TIPE bowling, BE1 statique, démos web),
-animations « façon IA » bannies (règle AGENTS.md), libs locales sauf Google
-Fonts (fallback), menu mobile réparé. Revue visuelle ego-browser x3 : PRÊT.
-make test = 55 contrôles OK, y compris sur clone frais.
+Portfolio à jour et en prod (Netlify deploy 6b26a14a, GitHub main = 4ca9b91,
+CI verte, make test = 66 contrôles). 5 cartes projets : Tour Radar (icône en
+attendant la nouvelle photo de Maxime), vélodrome (vraie planche de diagnostic),
+TIPE bowling (figure du rapport), BE1 statique (icône), démos web. Démos
+Dijkstra/fourmis refaites (monde adaptatif, vraie ACO, start/end modifiables,
+drag, stats, Step) — 46 tests TDD + revue ego-browser verdict PRÊT.
+Règles AGENTS.md : pas d'animations IA, revue visuelle ego-browser obligatoire,
+deploys manuels MCP deploy-site possibles à tout moment.
 
-## Bloqué
+## En attente de Maxime
 
-Rien. Pour les deploys auto (lien repo GitHub ↔ Netlify), 2 clics UI requis
-(l'App Netlify GitHub doit être installée sur max-boop345/Portfolio- — OAuth,
-pas faisable par API) :
-1. GitHub → Settings → Applications → Installed GitHub Apps → Netlify →
-   Configure → ajouter le repo max-boop345/Portfolio-
-2. Netlify → Project configuration → Build & deploy → Continuous deployment →
-   Manage repository → Link to GitHub → max-boop345/Portfolio- (branche main,
-   publish = racine, netlify.toml déjà en place)
-Ensuite chaque push sur main déploie en prod, chaque PR a un deploy preview. À terme : vraies captures pour les 5 cartes en icônes.
+- Nouvelle photo pour la carte Tour Radar (remplacer l'icône fa-tower-observation)
+- Ses photos du vélodrome (remplaceront assets/img/velodrome.jpg)
+
+## Optionnel
+
+Lier le repo GitHub au site Netlify (App Netlify sur le repo, OAuth UI) pour
+deploys auto à chaque push — procédure dans cette section + netlify.toml en place.
